@@ -785,6 +785,9 @@ async def adminhelp(ctx):
     embed.add_field(name="💎 Nexite & Gear",
         value="`!givenexite @user <amount>`\n`!takenexite @user <amount>`\n`!convertgear @user` or `!convertgear all`\n`!statcheck [@user]`",
         inline=False)
+    embed.add_field(name="❄️ Winter Fest",
+        value="`!eventtest` — open gifts early (for you only)\n`!givesnowflakes @user <amount>`",
+        inline=False)
     embed.add_field(name="🚫 Moderation",
         value="`!ban @user`\n`!unban @user`\n`!tempban @user <duration>`",
         inline=False)
@@ -1188,6 +1191,7 @@ async def load_cogs():
     await bot.load_extension('cogs.forge')
     await bot.load_extension('cogs.mail')
     await bot.load_extension('cogs.shopui')
+    await bot.load_extension('cogs.winterfest')
 
 async def main():
     async with bot:
