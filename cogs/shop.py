@@ -154,7 +154,7 @@ def get_affinity_multiplier(item_name, race):
 def get_daily_shop():
     random.seed(int(time.time() // 86400))
     daily_items = random.sample(NEXCOIN_SHOP[:16], 4)
-    daily_pet = random.choice(PETS)
+    daily_pet = random.choice([p for p in PETS if not p.get('event')])
     random.seed()
     return daily_items, daily_pet
 
@@ -672,7 +672,7 @@ class Shop(commands.Cog):
         all_items = (
             [dict(i, source="Shop 1") for i in NEXCOIN_SHOP] +
             [dict(i, source="Shop 2") for i in SS_SHOP] +
-            [dict(i, source="Pet Pack / Daily Shop") for i in PETS]
+            [dict(i, source=("Winter Fest" if i.get("event") else "Pet Pack / Daily Shop")) for i in PETS]
         )
         found = next((i for i in all_items if i['name'].lower() == query), None)
         if not found:

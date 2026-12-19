@@ -233,7 +233,7 @@ def gallery_entries(cat):
             pct = derive_item_pct(it, is_pet=True)
             info = ", ".join(f"+{v:g}% {LABELS[k]}" for k, v in pct.items()) or "-"
             passive = f" • 🌟 {it['passive']}" if it.get('passive') else ""
-            text = f"{rarity_icon(it.get('rarity'))} **{it['name']}**{tag}\n┗ {info}{passive} • 📍 Pet Pack / Daily Shop"
+            text = f"{rarity_icon(it.get('rarity'))} **{it['name']}**{tag}\n┗ {info}{passive} • 📍 {'Winter Fest' if it.get('event') else 'Pet Pack / Daily Shop'}"
             out.append((rarity_rank(it.get('rarity')), it['name'], text))
     else:
         seen = {}

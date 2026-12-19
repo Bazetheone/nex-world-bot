@@ -154,7 +154,7 @@ class PackView(discord.ui.View):
         luck_active = time.time() < p.get('buff_luck_until', 0)
         pool = PET_PACK_RARITIES_LUCKY if luck_active else PET_PACK_RARITIES_NORMAL
         rolled_rarity = random.choice(pool)
-        pet_pool = [pet for pet in PETS if pet['rarity'] == rolled_rarity]
+        pet_pool = [pet for pet in PETS if pet['rarity'] == rolled_rarity and not pet.get('event')]
         if not pet_pool:
             pet_pool = [pet for pet in PETS if pet['rarity'] == 'Common']
         pet = random.choice(pet_pool)

@@ -112,7 +112,7 @@ class WinterFest(commands.Cog, name="WinterFest"):
             f"`!ebal` — Your Snowflakes\n"
             f"`!elb` — Event leaderboard\n"
             f"`!sf @user` — Throw a snowball, earn Snowflakes\n"
-            f"`!eshop` — Event shop *(coming soon)*\n"
+            f"`!eshop` — Event shop (spend your Snowflakes)\n"
             f"`!xboss` — Christmas Boss *(coming soon)*\n\n"
             f"**🎁 Each gift contains**\n"
             f"{NC_ICON} Nexcoins • {NX_ICON} Nexite • {SF_ICON} Snowflakes\n"
