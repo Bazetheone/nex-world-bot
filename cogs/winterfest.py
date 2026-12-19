@@ -111,7 +111,7 @@ class WinterFest(commands.Cog, name="WinterFest"):
             f"`!opengift <id>` / `!opengift all` — Open gifts\n"
             f"`!ebal` — Your Snowflakes\n"
             f"`!elb` — Event leaderboard\n"
-            f"`!sf @user` — Snowball fight *(coming soon)*\n"
+            f"`!sf @user` — Throw a snowball, earn Snowflakes\n"
             f"`!eshop` — Event shop *(coming soon)*\n"
             f"`!xboss` — Christmas Boss *(coming soon)*\n\n"
             f"**🎁 Each gift contains**\n"

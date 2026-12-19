@@ -1192,6 +1192,7 @@ async def load_cogs():
     await bot.load_extension('cogs.mail')
     await bot.load_extension('cogs.shopui')
     await bot.load_extension('cogs.winterfest')
+    await bot.load_extension('cogs.winterfest_sf')
 
 async def main():
     async with bot:
