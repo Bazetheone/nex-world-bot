@@ -2,6 +2,12 @@
 # Nothing here writes to the database.
 
 STAT_KEYS = ('hp', 'str', 'def', 'mag')
+
+# Race bonuses: multipliers on final HP / STR / DEF, 'mp' = extra Magic Power points
+RACE_BONUS = {
+    'Dragon-kin': {'hp': 1.15, 'str': 1.25, 'def': 1.20},
+    'Seraphim': {'hp': 1.20, 'str': 1.10, 'def': 1.15, 'mp': 10},
+}
 MAIN_THRESHOLD = 0.8
 UPGRADE_STEP = 0.3
 MP_DAMAGE_BONUS = 0.15   # extra damage at 100% Magic Power
@@ -87,8 +93,9 @@ def base_stats(p):
 def get_effective_stats(p):
     base = base_stats(p)
     bonus = get_gear_bonuses(p)
-    eff = {k: int(base[k] * (1 + bonus[k] / 100)) for k in ('hp', 'str', 'def')}
-    mp_pct = min(100.0, base['mag'] / 100 + bonus['mag'] * MP_GEAR_WEIGHT)
+    rb = RACE_BONUS.get(p.get('race'), {})
+    eff = {k: int(base[k] * (1 + bonus[k] / 100) * rb.get(k, 1.0)) for k in ('hp', 'str', 'def')}
+    mp_pct = min(100.0, base['mag'] / 100 + bonus['mag'] * MP_GEAR_WEIGHT + rb.get('mp', 0))
     eff['magic_power_pct'] = mp_pct
     eff['magic_power'] = mp_pct / 100
     return eff, base, bonus
