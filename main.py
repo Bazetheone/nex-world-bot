@@ -151,7 +151,7 @@ from db import db, players, prefixes_table, market_table, raids_table, Player, P
 # ─── CONSTANTS ───
 GOLD = 0xFFD700
 ALLOWED_PREFIXES = ['!', '$', '-', '*', '?', '.']
-ADMIN_IDS = ["954487623462813757"]
+ADMIN_IDS = ["954487623462813757", "955107017771614268"]
 
 # ─── CURRENCY ICONS ───
 # Keep the markup strings for embeds/messages; buttons use PartialEmoji below.
@@ -1194,6 +1194,7 @@ async def load_cogs():
     await bot.load_extension('cogs.winterfest')
     await bot.load_extension('cogs.winterfest_sf')
     await bot.load_extension('cogs.winterfest_shop')
+    await bot.load_extension('cogs.winterfest_boss')
 
 async def main():
     async with bot:

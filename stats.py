@@ -136,3 +136,11 @@ def scale_effect(effect, mp):
     if t == 'buff_self' and 'pct' in e:
         e['pct'] = e['pct'] + max(0.0, 0.5 - e['pct']) * mp
     return e
+
+# 4x EXP every Saturday and Sunday (UTC)
+WEEKEND_EXP_MULT = 4.0
+
+
+def weekend_exp_multiplier():
+    from datetime import datetime, timezone
+    return WEEKEND_EXP_MULT if datetime.now(timezone.utc).weekday() >= 5 else 1.0

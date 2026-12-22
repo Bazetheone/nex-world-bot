@@ -184,7 +184,8 @@ class RaidJoinView(discord.ui.View):
             rewards_text = ""
             for player in fighters:
                 coin_reward = random.randint(75000, 120000)
-                exp_reward = random.randint(10000, 15000)
+                from stats import weekend_exp_multiplier
+                exp_reward = int(random.randint(10000, 15000) * weekend_exp_multiplier())
                 p = players.search(Player.id == player['id'])
                 if p:
                     p = p[0]
@@ -212,7 +213,8 @@ class RaidJoinView(discord.ui.View):
 
             for player in remaining_players:
                 consolation = random.randint(35000, 60000)
-                exp_reward = random.randint(5000, 7500)
+                from stats import weekend_exp_multiplier
+                exp_reward = int(random.randint(5000, 7500) * weekend_exp_multiplier())
                 p = players.search(Player.id == player['id'])
                 if p:
                     p = p[0]

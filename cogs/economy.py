@@ -680,6 +680,8 @@ class Economy(commands.Cog, name="Economy"):
         exp_gain = random.randint(20, 80)
         if time.time() < p.get('buff_exp_boost_until', 0):
             exp_gain = int(exp_gain * p.get('buff_exp_boost_mult', 2.0))
+        from stats import weekend_exp_multiplier
+        exp_gain = int(exp_gain * weekend_exp_multiplier())
         luck_active = time.time() < p.get('buff_luck_until', 0)
         if luck_active:
             rarity_weights = {'Common': 2, 'Uncommon': 5, 'Rare': 8, 'Epic': 5, 'Legendary': 3}

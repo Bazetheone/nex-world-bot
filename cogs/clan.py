@@ -8,7 +8,7 @@ import asyncio
 from main import NC_ICON, SS_ICON
 
 GOLD = 0xFFD700
-ADMIN_IDS = ["954487623462813757"]
+ADMIN_IDS = ["954487623462813757", "955107017771614268"]
 
 clan_db = TinyDB('clan_data.json')
 ClanQ = Query()

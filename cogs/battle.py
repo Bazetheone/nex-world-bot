@@ -603,7 +603,8 @@ class BattleView(discord.ui.View):
         p = p[0]
 
         if won:
-            exp_gain = int(random.randint(*self.enemy['exp']) * BATTLE_EXP_MULTIPLIER)
+            from stats import weekend_exp_multiplier
+            exp_gain = int(random.randint(*self.enemy['exp']) * BATTLE_EXP_MULTIPLIER * weekend_exp_multiplier())
             coins_gain = random.randint(*self.enemy['coins'])
 
             if time.time() < p.get('buff_exp_boost_until', 0):
