@@ -10,11 +10,13 @@ from stats import build_battle_player
 
 BOSS_NAME = "X-Boss, the Winter Tyrant"
 BOSS_HP = 2000000
-BOSS_ATK = 500
-BOSS_DEF = 12000
+BOSS_ATK = 150
+BOSS_DEF = 12000      # the boss never has more DEF than this
+BOSS_DEF_MIN = 20
+DEF_RATIO = 0.5       # boss DEF is half of your STR, up to BOSS_DEF
 ENRAGE = 1.12        # boss attack grows 12% every turn
-MIN_HIT = 0.04       # a hit never goes below 4% of your max HP
-MAX_HIT = 0.35       # a hit never goes above 35% of your max HP (until turn 40)
+MIN_HIT = 0.02       # a hit never goes below 2% of your max HP
+MAX_HIT = 0.15       # a hit never goes above 15% of your max HP (until turn 40)
 LATE_TURN = 40
 LATE_ENRAGE = 1.15   # after turn 40 everything grows faster so no fight lasts forever
 COOLDOWN = 3 * 3600
@@ -24,13 +26,18 @@ BANNER_PATH = os.path.join(
 
 # (minimum damage, Nexcoins, Nexite, Snowflakes)
 TIERS = [
-    (0, 5000, 20, 100),
-    (1001, 10000, 40, 200),
-    (5001, 20000, 70, 350),
-    (10001, 35000, 110, 500),
-    (25001, 60000, 180, 750),
-    (50001, 100000, 300, 1000),
-    (100001, 150000, 500, 1500),
+    (0, 8000, 25, 150),
+    (1001, 15000, 50, 300),
+    (5001, 30000, 90, 500),
+    (10001, 50000, 140, 800),
+    (25001, 80000, 200, 1200),
+    (50001, 120000, 280, 1700),
+    (100001, 180000, 360, 2300),
+    (250001, 250000, 450, 3000),
+    (500001, 330000, 550, 3800),
+    (1000001, 420000, 650, 4800),
+    (2000001, 520000, 750, 6000),
+    (5000001, 650000, 850, 8000),
 ]
 
 
@@ -63,6 +70,8 @@ class BossStats(dict):
     def __getitem__(self, key):
         if key == 'atk' and self.view is not None:
             return self.view.boss_attack_now()
+        if key == 'def' and self.view is not None:
+            return self.view.boss_defense_now()
         return super().__getitem__(key)
 
 
@@ -85,6 +94,9 @@ class XBossView(BattleView):
         if old is not None and value < old:
             self.total_damage += old - value
         self._ehp = max(1, value)
+
+    def boss_defense_now(self):
+        return int(min(BOSS_DEF, max(BOSS_DEF_MIN, self.player_data['str'] * DEF_RATIO)))
 
     def boss_attack_now(self):
         max_hp = self.player_data['hp']
@@ -254,8 +266,8 @@ class XBoss(commands.Cog, name="XBoss"):
             "A frozen tyrant that can't be defeated. Fight until you fall. "
             "The more damage you deal, the bigger your reward!\n\n"
             f"<:hp:1530891103379652749> **HP:** `{BOSS_HP:,}` (never reaches zero)\n"
-            f"<:def:1530891180173295738> **DEF:** `{BOSS_DEF:,}`\n"
-            f"⚔️ **ATK:** `{BOSS_ATK}` and it rises every turn\n"
+            f"<:def:1530891180173295738> **DEF:** `half of your STR, up to {BOSS_DEF:,}`\n"
+            f"⚔️ **ATK:** `{int(MIN_HIT * 100)}%-{int(MAX_HIT * 100)}%` of your max HP per hit, rising every turn\n"
             f"⏳ **Cooldown:** {COOLDOWN // 3600} hours after the fight\n\n"
             "**🎁 Rewards by damage**\n" + "\n".join(rows)
         )

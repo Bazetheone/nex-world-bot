@@ -9,24 +9,24 @@ LABELS = {'hp': 'HP', 'str': 'STR', 'def': 'DEF', 'mag': 'Magic Power'}
 SLOT_NAMES = {'weapon': 'Weapon', 'armor': 'Body Armor', 'head_armor': 'Head Armor', 'pet': 'Pet'}
 
 EVENT_SHOP = [
-    {"id": 1, "name": "Snowflake Pendant", "rarity": "Common", "type": "head_armor",
-     "stats": {"hp": 100}, "price": 500},
-    {"id": 2, "name": "Candy Cane Blade", "rarity": "Rare", "type": "weapon",
-     "stats": {"str": 60}, "price": 2500},
+    {"id": 1, "name": "Snowflake Pendant", "rarity": "Epic", "type": "head_armor",
+     "stats": {"hp": 100}, "pct": {"hp": 14, "def": 7}, "price": 2500},
+    {"id": 2, "name": "Candy Cane Blade", "rarity": "Epic", "type": "weapon",
+     "stats": {"str": 60}, "pct": {"str": 14, "hp": 7}, "price": 4000},
     {"id": 3, "name": "Frostguard Cloak", "rarity": "Epic", "type": "armor",
-     "stats": {"def": 80, "hp": 60}, "price": 5000},
+     "stats": {"def": 80, "hp": 60}, "pct": {"def": 14, "hp": 7}, "price": 6000},
     {"id": 4, "name": "Aurora Staff", "rarity": "Legendary", "type": "weapon",
-     "stats": {"mag": 150, "str": 60}, "price": 10000},
+     "stats": {"mag": 150, "str": 60}, "pct": {"str": 20, "mag": 10}, "price": 10000},
     {"id": 5, "name": "Frost Direwolf", "rarity": "Legendary", "type": "pet",
      "stats": {"str": 200, "def": 90}, "price": 15000,
      "passive": "Winter's Bite", "passive_desc": "+12% damage dealt to bosses"},
     {"id": 6, "name": "Winter King's Crown", "rarity": "Mythic", "type": "head_armor",
-     "stats": {"hp": 900, "def": 800}, "price": 20000},
+     "stats": {"hp": 900, "def": 800}, "pct": {"hp": 28, "def": 14}, "price": 20000},
     {"id": 7, "name": "Aurora Phoenix", "rarity": "Mythic", "type": "pet",
      "stats": {"mag": 300, "hp": 260}, "price": 28000,
      "passive": "Aurora Rebirth", "passive_desc": "Revives once per battle at 20% HP"},
     {"id": 8, "name": "Celestial Frost Wings", "rarity": "Divine", "type": "armor",
-     "stats": {"def": 1600, "hp": 1100}, "price": 40000},
+     "stats": {"def": 1600, "hp": 1100}, "pct": {"def": 34, "hp": 17}, "price": 40000},
 ]
 
 EVENT_ONLY_PETS = [
@@ -85,7 +85,7 @@ def do_purchase(user_id, item):
         'description': bonus_text(item, is_pet) + " (Universal)",
         'stats': dict(item['stats']),
     }
-    for field in ('passive', 'passive_desc'):
+    for field in ('passive', 'passive_desc', 'pct'):
         if item.get(field):
             new_item[field] = item[field]
     inv = p.get('inventory', [])

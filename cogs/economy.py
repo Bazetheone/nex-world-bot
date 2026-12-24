@@ -1256,6 +1256,7 @@ class Economy(commands.Cog, name="Economy"):
             'rarity': item['rarity'],
             'stats': item.get('stats', {}),
             'pct_mode': True,
+            'pct': item.get('pct'),
             'upgrade_level': item.get('upgrade_level', 1),
         }
 
