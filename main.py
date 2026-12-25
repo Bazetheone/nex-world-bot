@@ -684,9 +684,10 @@ def format_number(n):
             return f"{sign}{formatted}{suffix}"
     return f"{sign}{n:.2e}"
 
-EXP_CURVE_SCALE = 10000000 / (999 ** 2)  # level 999 to 1000 needs exactly 10,000,000 EXP
+EXP_CURVE_POWER = 3.0  # higher = cheaper early and middle levels; level 999 to 1000 always needs 10,000,000
+EXP_MIN = 100
 def exp_required(level):
-    return max(100, int(round(EXP_CURVE_SCALE * (level ** 2))))
+    return max(EXP_MIN, int(round(10000000 * (level / 999) ** EXP_CURVE_POWER)))
 
 def get_skill_effect(race, skill_index, level):
     skill = RACE_SKILLS[race]["skills"][skill_index]
