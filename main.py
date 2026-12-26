@@ -1196,6 +1196,7 @@ async def load_cogs():
     await bot.load_extension('cogs.winterfest_sf')
     await bot.load_extension('cogs.winterfest_shop')
     await bot.load_extension('cogs.winterfest_boss')
+    await bot.load_extension('cogs.weekend')
 
 async def main():
     async with bot:
