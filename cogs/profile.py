@@ -22,7 +22,8 @@ ORIGIN_ICONS = {
 }
 
 def exp_required(level):
-    return int(100 * (1.5 ** (level - 1)))
+    from main import exp_required as _exp_required
+    return _exp_required(level)
 
 NEXITE_ICON = "<:nexite:1567658459342831636>"
 

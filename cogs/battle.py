@@ -41,7 +41,8 @@ def scale_enemy_for_level(enemy, arc_data, player_level):
 
 
 def exp_required(level):
-    return int(100 * (1.5 ** (level - 1)))
+    from main import exp_required as _exp_required
+    return _exp_required(level)
 
 def calculate_damage(atk, def_stat):
     base = max(1, atk - def_stat // 2)
